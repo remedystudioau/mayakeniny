@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mayakeniny - Sound Dancing</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #fafafa;
+        }
+
+        /* Navigation */
+        nav {
+            background: white;
+            padding: 1.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #ddd;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #333;
+        }
+
+        nav ul {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #666;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #333;
+        }
+
+        /* Acknowledgement Bar */
+        .acknowledgement-bar {
+            background: #f5f5f5;
+            padding: 1rem 2rem;
+            border-bottom: 2px solid #ddd;
+        }
+
+        .acknowledgement-bar p {
+            max-width: 1400px;
+            margin: 0 auto;
+            font-size: 0.9rem;
+            line-height: 1.6;
+            color: #555;
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            height: 70vh;
+            background: #ddd;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            color: #333;
+            padding: 4rem 2rem;
+            border: 2px solid #ccc;
+        }
+
+        .hero-content {
+            max-width: 1400px;
+            width: 100%;
+            margin: 0 auto;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            line-height: 1.1;
+            color: #222;
+        }
+
+        .hero-subtext {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            max-width: 700px;
+            color: #444;
+            line-height: 1.6;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: #333;
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            border-radius: 4px;
+            transition: all 0.3s;
+            border: 2px solid #333;
+        }
+
+        .btn:hover {
+            background: white;
+            color: #333;
+        }
+
+        /* Cultural Context / About Section */
+        .cultural-context {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            padding: 6rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            align-items: center;
+        }
+
+        .cultural-context-text h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            color: #333;
+        }
+
+        .cultural-context-text p {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            line-height: 1.8;
+            color: #555;
+        }
+
+        .cultural-context-image {
+            height: 500px;
+            background: #ddd;
+            background-size: cover;
+            background-position: center;
+            border-radius: 8px;
+            border: 2px solid #ccc;
+        }
+
+        /* Resources Grid */
+        .resources-section {
+            background: #f5f5f5;
+            padding: 6rem 2rem;
+            border-top: 2px solid #ddd;
+            border-bottom: 2px solid #ddd;
+        }
+
+        .section-header {
+            max-width: 1400px;
+            margin: 0 auto 3rem;
+        }
+
+        .section-header h2 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: #333;
+        }
+
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .resource-tile {
+            position: relative;
+            height: 350px;
+            background: #ddd;
+            background-size: cover;
+            background-position: center;
+            border-radius: 8px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.3s;
+            border: 2px solid #ccc;
+        }
+
+        .resource-tile:first-child {
+            grid-column: span 2;
+            grid-row: span 2;
+            height: auto;
+        }
+
+        .resource-tile:hover {
+            transform: translateY(-4px);
+        }
+
+        .resource-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.85), transparent);
+            padding: 2rem;
+            color: white;
+            transition: all 0.3s;
+        }
+
+        .resource-tile:hover .resource-overlay {
+            background: linear-gradient(to top, rgba(0,0,0,0.95), rgba(0,0,0,0.6));
+        }
+
+        .resource-overlay h3 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+            color: white;
+        }
+
+        .resource-overlay p {
+            font-size: 1rem;
+            opacity: 0.9;
+            line-height: 1.6;
+            color: #eee;
+            margin-bottom: 1.5rem;
+        }
+
+        .resource-btn {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            background: white;
+            color: #333;
+            text-decoration: none;
+            font-weight: 600;
+            border-radius: 4px;
+            border: 2px solid white;
+            transition: all 0.3s;
+            font-size: 0.95rem;
+        }
+
+        .resource-btn:hover {
+            background: transparent;
+            color: white;
+        }
+
+        .tile-1 { background: #c8c8c8; }
+        .tile-2 { background: #d5d5d5; }
+        .tile-3 { background: #bbb; }
+        .tile-4 { background: #ccc; }
+        .tile-5 { background: #b8b8b8; }
+
+        /* Language Hub */
+        .language-hub {
+            background: #444;
+            color: white;
+            padding: 6rem 2rem;
+            text-align: center;
+            border-top: 2px solid #333;
+            border-bottom: 2px solid #333;
+        }
+
+        .language-hub-content {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .language-hub h2 {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            color: white;
+        }
+
+        .language-hub-intro {
+            max-width: 900px;
+            margin: 0 auto 3rem;
+        }
+
+        .language-hub p {
+            font-size: 1.2rem;
+            margin-bottom: 3rem;
+            line-height: 1.8;
+            opacity: 0.9;
+            color: #eee;
+        }
+
+        .featured-words {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-bottom: 3rem;
+            width: 100%;
+        }
+
+        .word-card {
+            background: rgba(255,255,255,0.1);
+            padding: 2rem;
+            border-radius: 8px;
+            border: 2px solid rgba(255,255,255,0.3);
+            text-align: left;
+            transition: all 0.3s;
+        }
+
+        .word-card:hover {
+            background: rgba(255,255,255,0.15);
+            transform: translateY(-4px);
+            border-color: rgba(255,255,255,0.5);
+        }
+
+        .word-nyoongar {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: white;
+        }
+
+        .word-pronunciation {
+            font-size: 0.9rem;
+            font-style: italic;
+            opacity: 0.8;
+            margin-bottom: 1rem;
+            color: #ddd;
+        }
+
+        .word-meaning {
+            font-size: 1.1rem;
+            color: #eee;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+
+        .word-btn {
+            display: inline-block;
+            padding: 0.6rem 1.25rem;
+            background: white;
+            color: #333;
+            text-decoration: none;
+            font-weight: 600;
+            border-radius: 4px;
+            border: 2px solid white;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .word-btn:hover {
+            background: transparent;
+            color: white;
+        }
+
+        .search-demo {
+            background: rgba(255,255,255,0.15);
+            padding: 1.5rem;
+            border-radius: 8px;
+            border: 2px solid rgba(255,255,255,0.3);
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            color: #ddd;
+        }
+
+        .btn-light {
+            background: white;
+            color: #333;
+            border-color: white;
+        }
+
+        .btn-light:hover {
+            background: #444;
+            color: white;
+            border-color: white;
+        }
+
+        /* What's New */
+        .whats-new {
+            background: #666;
+            padding: 4rem 2rem;
+            color: white;
+            border-bottom: 2px solid #555;
+        }
+
+        .whats-new-content {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .whats-new h2 {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            color: white;
+        }
+
+        .news-items {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .news-item {
+            background: rgba(255,255,255,0.1);
+            border-radius: 8px;
+            transition: all 0.3s;
+            border: 2px solid #888;
+            overflow: hidden;
+        }
+
+        .news-item:hover {
+            background: rgba(255,255,255,0.15);
+            transform: translateY(-4px);
+        }
+
+        .news-image {
+            height: 180px;
+            background: #555;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #999;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .news-image::before {
+            content: 'Image Placeholder';
+            position: absolute;
+            color: #999;
+            font-weight: 500;
+        }
+
+        .news-tag {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            background: white;
+            color: #333;
+            padding: 0.35rem 0.75rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            z-index: 1;
+        }
+
+        .news-content {
+            padding: 1.5rem;
+        }
+
+        .news-content h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: white;
+        }
+
+        .news-meta {
+            font-size: 0.85rem;
+            color: #bbb;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .news-item p {
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+            color: #ddd;
+            line-height: 1.6;
+        }
+
+        .news-item a {
+            color: #ddd;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        /* Community Section */
+        .community {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            padding: 6rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            align-items: center;
+        }
+
+        .community-image {
+            height: 450px;
+            background: #ccc;
+            background-size: cover;
+            background-position: center;
+            border-radius: 8px;
+            border: 2px solid #bbb;
+        }
+
+        .community-text h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            color: #333;
+        }
+
+        .community-text p {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            line-height: 1.8;
+            color: #555;
+        }
+
+        /* Improved Footer */
+        footer {
+            background: #2a2a2a;
+            color: #aaa;
+            padding: 4rem 2rem 2rem;
+            border-top: 3px solid #1a1a1a;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .footer-main {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-about {
+            padding-right: 2rem;
+        }
+
+        .footer-about h3 {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            color: #fff;
+            font-weight: 600;
+        }
+
+        .footer-about p {
+            font-size: 0.95rem;
+            line-height: 1.7;
+            margin-bottom: 1rem;
+            color: #bbb;
+        }
+
+        .footer-about p:last-child {
+            margin-bottom: 0;
+        }
+
+        .footer-section h3 {
+            font-size: 0.95rem;
+            margin-bottom: 1.25rem;
+            color: #fff;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-section a {
+            color: #aaa;
+            text-decoration: none;
+            transition: color 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .footer-section a:hover {
+            color: #fff;
+        }
+
+        .footer-section p {
+            color: #aaa;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #3a3a3a;
+            padding-top: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .footer-bottom-left {
+            font-size: 0.85rem;
+            color: #888;
+        }
+
+        .footer-bottom-right {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .footer-bottom a {
+            color: #888;
+            text-decoration: none;
+            transition: color 0.3s;
+            font-size: 0.85rem;
+        }
+
+        .footer-bottom a:hover {
+            color: #ddd;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 968px) {
+            .acknowledgement-bar {
+                padding: 0.75rem 1rem;
+            }
+
+            .acknowledgement-bar p {
+                font-size: 0.85rem;
+            }
+
+            .hero {
+                height: 60vh;
+                padding: 2rem 1rem;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-subtext {
+                font-size: 1.1rem;
+            }
+
+            .cultural-context {
+                grid-template-columns: 1fr;
+            }
+
+            .cultural-context-image {
+                height: 300px;
+            }
+
+            .resources-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .resource-tile:first-child {
+                grid-column: span 1;
+                grid-row: span 1;
+                height: 350px;
+            }
+
+            .featured-words {
+                grid-template-columns: 1fr;
+            }
+
+            nav ul {
+                gap: 1rem;
+            }
+
+            .section-header h2,
+            .language-hub h2 {
+                font-size: 2rem;
+            }
+
+            .footer-main {
+                grid-template-columns: 1fr;
+                gap: 2.5rem;
+            }
+
+            .footer-about {
+                padding-right: 0;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                align-items: flex-start;
+                text-align: left;
+            }
+
+            .footer-bottom-right {
+                flex-direction: column;
+                gap: 0.75rem;
+            }
+        }
+
+        @media (max-width: 1200px) and (min-width: 969px) {
+            .resources-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .featured-words {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-main {
+                grid-template-columns: 2fr 1fr 1fr;
+                gap: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">MAYAKENINY</div>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#language">Language</a></li>
+            <li><a href="#resources">Resources</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Acknowledgement Bar -->
+    <div class="acknowledgement-bar">
+        <p>We acknowledge the Whadjuk Noongar people as the Traditional Custodians of the lands on which we live, work, and create. We honour Elders past and present, and recognise the living knowledge that continues to guide this project.</p>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Sound dancing</h1>
+            <div class="hero-subtext">
+                Free Noongar performance and language resources. A living digital home for songs, stories, and words that continue to move, teach, and inspire.
+            </div>
+            <a href="#resources" class="btn">Explore Resources</a>
+        </div>
+    </section>
+
+    <!-- Resources Grid -->
+    <section class="resources-section" id="resources">
+        <div class="section-header">
+            <h2>Explore Resources</h2>
+        </div>
+        <div class="resources-grid">
+            <div class="resource-tile tile-1">
+                <div class="resource-overlay">
+                    <h3>Songs & Dances</h3>
+                    <p>Sing, move, and learn through Noongar song. Explore traditional and contemporary songs with video, lyrics, translations, and stories behind the music.</p>
+                    <a href="#songs" class="resource-btn">View Songs & Dances</a>
+                </div>
+            </div>
+            <div class="resource-tile tile-2">
+                <div class="resource-overlay">
+                    <h3>Koolangka Karaoke</h3>
+                    <p>Learn Noongar through music made for children. Join in with karaoke-style videos featuring young voices and Elders.</p>
+                    <a href="#karaoke" class="resource-btn">Watch Karaoke</a>
+                </div>
+            </div>
+            <div class="resource-tile tile-3">
+                <div class="resource-overlay">
+                    <h3>Webisodes</h3>
+                    <p>Watch short lessons that bring language to life. Mini-episodes exploring Noongar words and ways of speaking.</p>
+                    <a href="#webisodes" class="resource-btn">Watch Webisodes</a>
+                </div>
+            </div>
+            <div class="resource-tile tile-4">
+                <div class="resource-overlay">
+                    <h3>Podcast</h3>
+                    <p>Listen to stories and conversations in Noongar and English. Hear voices from the community sharing knowledge and music.</p>
+                    <a href="#podcast" class="resource-btn">Listen to Podcast</a>
+                </div>
+            </div>
+            <div class="resource-tile tile-5">
+                <div class="resource-overlay">
+                    <h3>Glossary</h3>
+                    <p>Search, listen, and learn from hundreds of Noongar words. Discover meanings, pronunciation, and connections.</p>
+                    <a href="#glossary" class="resource-btn">Explore Glossary</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Language Hub -->
+    <section class="language-hub" id="language">
+        <div class="language-hub-content">
+            <div class="language-hub-intro">
+                <h2>Explore the Noongar Language</h2>
+                <p>Search, listen, and learn from hundreds of Noongar words — from everyday phrases to song lyrics and seasonal names. Each entry includes pronunciation, meaning, and connections to other words across the site.</p>
+            </div>
+            
+            <div class="featured-words">
+                <div class="word-card">
+                    <div class="word-nyoongar">Boodja</div>
+                    <div class="word-pronunciation">(BOO-jah)</div>
+                    <div class="word-meaning">Country, land, earth</div>
+                    <a href="#boodja" class="word-btn">Learn More</a>
+                </div>
+                <div class="word-card">
+                    <div class="word-nyoongar">Kaya</div>
+                    <div class="word-pronunciation">(KAI-yah)</div>
+                    <div class="word-meaning">Hello, welcome</div>
+                    <a href="#kaya" class="word-btn">Learn More</a>
+                </div>
+                <div class="word-card">
+                    <div class="word-nyoongar">Wadjela</div>
+                    <div class="word-pronunciation">(WAH-jel-ah)</div>
+                    <div class="word-meaning">White person, non-Indigenous person</div>
+                    <a href="#wadjela" class="word-btn">Learn More</a>
+                </div>
+            </div>
+
+            <a href="#glossary" class="btn btn-light">Search the Full Glossary</a>
+        </div>
+    </section>
+
+    <!-- What's New -->
+    <section class="whats-new">
+        <div class="whats-new-content">
+            <h2>New this season</h2>
+            <div class="news-items">
+                <div class="news-item">
+                    <div class="news-image">
+                        <div class="news-tag">NEW</div>
+                    </div>
+                    <div class="news-content">
+                        <h3>14 New Songs Available</h3>
+                        <div class="news-meta">ADDED OCTOBER 2025</div>
+                        <p>Explore our latest collection of traditional and contemporary Noongar songs with full lyrics and translations.</p>
+                        <div class="news-footer">
+                            <span class="news-category">SONGS</span>
+                            <div class="news-arrow"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="news-item">
+                    <div class="news-image">
+                        <div class="news-tag">WATCH</div>
+                    </div>
+                    <div class="news-content">
+                        <h3>Latest Webisode</h3>
+                        <div class="news-meta">SEASON 2 • EPISODE 4</div>
+                        <p>Watch our newest mini-episode exploring seasonal language and stories from community Elders.</p>
+                        <div class="news-footer">
+                            <span class="news-category">VIDEO</span>
+                            <div class="news-arrow"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="news-item">
+                    <div class="news-image">
+                        <div class="news-tag">UPDATED</div>
+                    </div>
+                    <div class="news-content">
+                        <h3>Glossary Updated</h3>
+                        <div class="news-meta">4 NEW WORDS</div>
+                        <p>Four new words have been added to the glossary, including seasonal terms and family relationships.</p>
+                        <div class="news-footer">
+                            <span class="news-category">LANGUAGE</span>
+                            <div class="news-arrow"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="news-item">
+                    <div class="news-image">
+                        <div class="news-tag">LISTEN</div>
+                    </div>
+                    <div class="news-content">
+                        <h3>New Podcast Episode</h3>
+                        <div class="news-meta">EPISODE 12 • 45 MINS</div>
+                        <p>Hear Clint Bracknell discuss language revival and cultural practice on Kalyakoorl Waangkaniny.</p>
+                        <div class="news-footer">
+                            <span class="news-category">PODCAST</span>
+                            <div class="news-arrow"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Combined About & Community Section -->
+    <section class="cultural-context">
+        <div class="cultural-context-text">
+            <h2>A living home for language, song, and story</h2>
+            <p>Mayakeniny shares free and open-access Noongar songs, performances, and language resources — created in collaboration with community, and supported by the Australian Research Council.</p>
+            <p>Each resource invites learning, listening, and connection with living Noongar knowledge.</p>
+            <p>Mayakeniny is guided by Noongar artists, Elders, and educators working together to keep language and performance alive. Behind each song, word, and story are many contributors — from cultural custodians to students, from researchers to musicians.</p>
+            <a href="#about" class="btn">About Mayakeniny</a>
+        </div>
+        <div class="cultural-context-image"></div>
+    </section>
+
+    <!-- Improved Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-main">
+                <div class="footer-about">
+                    <h3>About Mayakeniny</h3>
+                    <p>We acknowledge the Whadjuk Noongar people as the Traditional Custodians of the lands on which Mayakeniny was created and continues to grow. We pay respect to Elders past and present, and recognise the enduring strength of language, song, and story on this Country.</p>
+                    <p>This project is funded by an Australian Research Council Discovery Indigenous grant (IN200100012) and guided by the Australia Council for the Arts Protocols for using First Nations Cultural & Intellectual Property in the Arts.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Navigate</h3>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#language">Language</a></li>
+                        <li><a href="#resources">Resources</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Resources</h3>
+                    <ul>
+                        <li><a href="#">Songs & Dances</a></li>
+                        <li><a href="#">Koolangka Karaoke</a></li>
+                        <li><a href="#">Webisodes</a></li>
+                        <li><a href="#">Podcast</a></li>
+                        <li><a href="#">Glossary</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Partners</h3>
+                    <p>Australian Research Council</p>
+                    <p>University of Western Australia</p>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <div class="footer-bottom-left">
+                    © Mayakeniny, 2025. Created in collaboration with Nyoongar Elders and community.
+                </div>
+                <div class="footer-bottom-right">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Use</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
